@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   // Partial Prerendering zahteva server, pa ga statički export isključuje
   cacheComponents: !staticExport,
   partialPrefetching: !staticExport,
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     rules: {
       "*.css": {
