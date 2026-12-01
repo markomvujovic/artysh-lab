@@ -12,6 +12,8 @@
   --color-yellow: #f9ca55;
   --color-yellow-light: #fde19c;
   --color-star: #ecaf15;
+  --color-pink-soft: #ffe2ee;
+  --color-cream: #fff7e8;
 
   /* Font */
   --font-sans: var(--font-comfortaa), ui-sans-serif, system-ui, sans-serif;
@@ -28,6 +30,13 @@
   --text-lead--line-height: 1.125;
   --text-base: 1rem; /* 16px */
   --text-base--line-height: 1.375; /* 22px */
+  /* Opcija B: plakatska tipografija */
+  --text-mega: clamp(3.25rem, 7.4vw, 7rem);
+  --text-mega--line-height: 0.98;
+  --text-mega--letter-spacing: -0.03em;
+  --text-numeral: clamp(5.5rem, 13vw, 11rem);
+  --text-numeral--line-height: 0.85;
+  --text-numeral--letter-spacing: -0.04em;
 
   /* Razmaci */
   --spacing-section: clamp(80px, 9.72vw, 140px); /* 140px na 1440 */
@@ -40,10 +49,18 @@
   /* Animacije */
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --animate-fade-in: fade-in 400ms ease-out;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-marquee: marquee 32s linear infinite;
 
   @keyframes fade-in {
     from {
       opacity: 0;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
     }
   }
 }

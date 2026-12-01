@@ -9,7 +9,7 @@ export function Header() {
   return (
     <header className="relative z-10 pt-[21px]">
       <Container className="grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" aria-label="ArtyshLab — početna">
+        <Link href="/" aria-label="ArtyshLab - početna">
           <Image src="/icons/logo.svg" alt="ArtyshLab" width={50} height={55} priority />
         </Link>
 

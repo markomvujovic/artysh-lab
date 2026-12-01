@@ -24,6 +24,8 @@ export type UpcomingEvent = {
   time: string;
   location: string;
   reservationHref: string;
+  /** Program kome koncert pripada (za filter u opciji B) */
+  program?: "baby-artysh" | "artysh-kid";
 };
 
 /** Privremeni podaci dok ne povežemo Sanity šemu za koncerte. */
@@ -35,6 +37,7 @@ export const placeholderEvents: UpcomingEvent[] = [
     time: "10:00 i 11:30",
     location: "Beograd, Artget galerija, Trg Republike 5",
     reservationHref: "#kontakt",
+    program: "baby-artysh",
   },
   {
     id: "2",
@@ -43,6 +46,7 @@ export const placeholderEvents: UpcomingEvent[] = [
     time: "10:00 - 10:45",
     location: "Čačak, MŠ “Dr Vojislav Vučković”, Cara Dušana 27",
     reservationHref: "#kontakt",
+    program: "baby-artysh",
   },
   {
     id: "3",
@@ -51,6 +55,7 @@ export const placeholderEvents: UpcomingEvent[] = [
     time: "10:00 - 10:45",
     location: "Beograd, Muzej nauke i tehnike, Skenderbegova 51",
     reservationHref: "#kontakt",
+    program: "artysh-kid",
   },
 ];
 

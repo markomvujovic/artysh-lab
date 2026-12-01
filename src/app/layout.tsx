@@ -8,7 +8,7 @@ const comfortaa = Comfortaa({
 });
 
 export const metadata: Metadata = {
-  title: "ArtyshLab — Moji prvi koncerti",
+  title: "ArtyshLab - Moji prvi koncerti",
   description:
     "Interaktivni i edukativni koncerti za bebe, decu i njihove roditelje.",
 };

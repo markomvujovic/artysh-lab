@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-/** Vidljivi deo slike u udelima (0–1) njene širine i visine — isto što i Figma "Crop". */
+/** Vidljivi deo slike u udelima (0–1) njene širine i visine - isto što i Figma "Crop". */
 export type ImageCrop = { x: number; y: number; width: number; height: number };
 
 type CroppedImageProps = {

@@ -1,4 +1,4 @@
-# ArtyshLab — Moji prvi koncerti
+# ArtyshLab - Moji prvi koncerti
 
 Sajt za interaktivne i edukativne koncerte za bebe, decu i njihove roditelje.
 
