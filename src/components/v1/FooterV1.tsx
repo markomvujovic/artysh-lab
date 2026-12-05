@@ -15,7 +15,7 @@ const socials = [
 
 export function FooterV1() {
   return (
-    <footer className="mt-section rounded-t-[40px] bg-cream lg:rounded-t-[64px]">
+    <footer className="mt-block rounded-t-[40px] bg-cream lg:rounded-t-[64px]">
       <div className="mx-auto grid max-w-[1240px] gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Image
@@ -37,10 +37,7 @@ export function FooterV1() {
             {[...v1Nav, { label: "Rezervacija", href: "#rezervacija" }].map(
               (l) => (
                 <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="text-base hover:text-pink"
-                  >
+                  <a href={l.href} className="text-base hover:text-pink">
                     {l.label}
                   </a>
                 </li>

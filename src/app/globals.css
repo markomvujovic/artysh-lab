@@ -13,6 +13,7 @@
   --color-yellow-light: #fde19c;
   --color-star: #ecaf15;
   --color-pink-soft: #ffe2ee;
+  --color-pink-mid: #ffc4da;
   --color-cream: #fff7e8;
 
   /* Font */
@@ -40,6 +41,7 @@
 
   /* Razmaci */
   --spacing-section: clamp(80px, 9.72vw, 140px); /* 140px na 1440 */
+  --spacing-block: clamp(64px, 8.33vw, 120px); /* razmak između sekcija u Verziji 1: 120px na 1440 */
   --spacing-heading: clamp(32px, 4.17vw, 60px); /* 60px na 1440 */
 
   /* Širine sadržaja */
@@ -51,10 +53,18 @@
   --animate-fade-in: fade-in 400ms ease-out;
   --animate-spin-slow: spin 24s linear infinite;
   --animate-marquee: marquee 32s linear infinite;
+  --animate-rise-in: rise-in 600ms var(--ease-smooth) both;
 
   @keyframes fade-in {
     from {
       opacity: 0;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
     }
   }
 
@@ -74,5 +84,21 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     overflow-x: clip;
+  }
+}
+
+/* Tim (kartice po Figmi): ime i žuti preliv se na računaru pojavljuju tek na hover/fokus.
+   Na uređajima bez hovera (telefon) su uvek vidljivi. */
+@layer components {
+  @media (hover: hover) {
+    .team-reveal {
+      opacity: 0;
+      translate: 0 16px;
+    }
+    .group:hover .team-reveal,
+    .group:focus-visible .team-reveal {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 }

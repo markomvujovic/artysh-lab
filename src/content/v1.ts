@@ -5,7 +5,7 @@
 
 export const v1Nav = [
   { label: "Termini", href: "#termini" },
-  { label: "Kako izgleda", href: "#kako-izgleda" },
+  { label: "Naša priča", href: "#nasa-prica" },
   { label: "O nama", href: "/o-nama" },
   { label: "Saradnje", href: "/saradnje" },
   { label: "Blog", href: "/blog" },
@@ -203,16 +203,15 @@ export const v1Music = {
       icon: "spark",
       title: "Pažnja i emocije",
       text: "Živa muzika privlači pažnju, smiruje i raduje. Beba uči da prepozna ono što oseća i da to pokaže.",
-      tone: "pink",
+      tone: "yellow",
     },
     {
       icon: "heart",
       title: "Bliskost sa roditeljem",
       text: "Zajedničko pevanje, dodir i pogled stvaraju trenutke koje beba i roditelj dele samo jedno sa drugim.",
-      tone: "yellow",
+      tone: "pink",
     },
   ],
-  note: "Program osmišljavaju pijanistkinja i lekarka specijalistkinja fizikalne medicine i rehabilitacije - muzika i znanje o razvoju deteta na istom mestu.",
 } as const;
 
 export const v1Team = {
@@ -220,17 +219,76 @@ export const v1Team = {
   text: "ArtyshLab smo osnovale pre 11 godina, spajajući muziku i znanje o razvoju deteta.",
   founders: [
     {
-      name: "Ime i prezime",
+      name: "Ime",
       role: "Pijanistkinja",
       text: "Danas se bavi razvojem dece kroz muziku i pokret.",
     },
     {
-      name: "Ime i prezime",
+      name: "Ime",
       role: "Lekarka",
       text: "Specijalistkinja fizikalne medicine i rehabilitacije.",
     },
   ],
 };
+
+/**
+ * Tim. Prvih šest su pravi članovi sa fotografijama; na karticama su samo imena (po želji klijenta). Opisi još nedostaju.
+ * Ostali su PLACEHOLDER (slike sa koncerata). Za početak 12 članova; broj ćemo verovatno smanjiti.
+ * `focus` = tačka na koju se kadrira (x% y%), `zoom` = uvećanje (portreti su snimljeni u celoj figuri).
+ */
+const teamPlaceholderPhotos = [
+  "/images/hero/zvecka.jpg",
+  "/images/hero/stapici.jpg",
+  "/images/hero/tata-beba.jpg",
+  "/images/hero/marama.jpg",
+  "/images/program-kid.jpg",
+  "/images/saradnje.jpg",
+];
+
+const placeholderText =
+  "Ovde ide kratak opis: čime se bavi, šta svira i šta unosi u koncerte. Dve do tri rečenice.";
+
+/** PLACEHOLDER zanimljivosti za varijantu 5 (kartice sa „zanimljivošću“). */
+const placeholderFact = "Ovde ide neka zabavna sitnica, npr. prva pesma koju je naučio da svira.";
+
+const teamReal = [
+  { name: "Neda", role: "Osnivačica", image: "/images/tim/neda.jpg", focus: "48% 42%", zoom: 1.6 },
+  { name: "Milica", role: "Voditeljka", image: "/images/tim/milica.jpg", focus: "48% 45%", zoom: 1.6 },
+  { name: "Bojana", role: "Violinistkinja", image: "/images/tim/bojana.jpg", focus: "46% 40%", zoom: 1.6 },
+  { name: "Miloš", role: "Harmonikaš", image: "/images/tim/milos.jpg", focus: "58% 40%", zoom: 1.6 },
+  { name: "Luka", role: "Gitarista", image: "/images/tim/luka.jpg", focus: "58% 42%", zoom: 1.6 },
+  { name: "Emilija", role: "Pijanistkinja", image: "/images/tim/emilija.jpg", focus: "32% 42%", zoom: 1.6 },
+];
+
+const teamPlaceholderRoles = [
+  "Pevačica",
+  "Perkusionista",
+  "Flautistkinja",
+  "Violončelistkinja",
+  "Koordinatorka koncerata",
+  "Fotografkinja",
+];
+
+export const v1TeamSection = {
+  eyebrow: "Ko stoji iza koncerata",
+  title: "Upoznajte naš tim",
+  text: "ArtyshLab su pre 11 godina osnovale dve sestre. Danas uz njih na sceni i iza nje radi tim muzičara i saradnika koji svaki koncert prave sa pažnjom prema najmlađoj publici.",
+  members: [
+    ...teamReal.map((m) => ({ ...m, text: placeholderText, fact: placeholderFact, placeholder: false })),
+    ...teamPlaceholderRoles.map((role, i) => ({
+      name: "Ime",
+      role,
+      image: teamPlaceholderPhotos[i % teamPlaceholderPhotos.length],
+      focus: "50% 50%",
+      zoom: 1,
+      text: placeholderText,
+      fact: placeholderFact,
+      placeholder: true,
+    })),
+  ].map((m, i) => ({ id: `clan-${i + 1}`, ...m })),
+};
+
+export type TeamMember = (typeof v1TeamSection.members)[number];
 
 /** PLACEHOLDER utisci - zamenjujemo pravim utiscima roditelja. */
 export const v1Voices = [
@@ -302,3 +360,58 @@ export const v1Faq = [
       "Cene uskoro objavljujemo. Kalkulator u formi za rezervaciju pokazuje ukupan iznos.",
   },
 ];
+
+/**
+ * „Naša priča“ - hronologija. PLACEHOLDER: godine između 2006 i 2026, naslovi, tekstovi i fotografije
+ * su privremeni, menjaju se kada vlasnica odabere ključne momente.
+ * Napomena: statistika kaže „11 godina“, a osnivanje je ovde 2006 - uskladiti.
+ */
+export const v1Story = {
+  title: "Naša priča",
+  intro:
+    "Sve je počelo od jednog pitanja: kako muzika uživo može da pomogne bebama da rastu? Od prvog koncerta za nekoliko beba do stotina koncerata širom Srbije, ArtyshLab je rastao zajedno sa porodicama koje su nam se vraćale. Ovo su trenuci koji su nas oblikovali.",
+  items: [
+    {
+      year: "2006",
+      title: "Osnivanje ArtyshLaba",
+      text: "Dve sestre, pijanistkinja i lekarka, spajaju muziku i znanje o razvoju deteta u jednu ideju.",
+      image: "/images/saradnje.jpg",
+      alt: "Roditelji sa bebama na šarenoj podlozi tokom koncerta",
+    },
+    {
+      year: "2010",
+      title: "Prvi Baby Artysh koncert",
+      text: "Mala sala, nekoliko beba i roditelja - i prvi put da muzičari sviraju publici koja puzi.",
+      image: "/images/hero/zvecka.jpg",
+      alt: "Beba sa zvečkom na koncertu",
+    },
+    {
+      year: "2014",
+      title: "Program dobija naučnu osnovu",
+      text: "Koncerti se oblikuju prema istraživanjima o uticaju muzike na sluh, pokret i pažnju beba.",
+      image: "/images/hero/stapici.jpg",
+      alt: "Deca sviraju štapićima",
+    },
+    {
+      year: "2018",
+      title: "Koncerti i van Beograda",
+      text: "Prvi koncerti u drugim gradovima i u vrtićima, uz stalni tim muzičara.",
+      image: "/images/program-kid.jpg",
+      alt: "Deca na koncertu",
+    },
+    {
+      year: "2022",
+      title: "Artysh Kid za stariju decu",
+      text: "Nastaje program za decu od 3,5 do 12 godina, kao nastavak za porodice koje su rasle sa nama.",
+      image: "/images/hero/tata-beba.jpg",
+      alt: "Tata i beba na koncertu",
+    },
+    {
+      year: "2026",
+      title: "Više od 600 koncerata",
+      text: "Hiljade porodica, nove saradnje i isti cilj kao prvog dana - da muzika bude deo detinjstva.",
+      image: "/images/hero/marama.jpg",
+      alt: "Devojčica se igra maramom tokom koncerta",
+    },
+  ],
+};

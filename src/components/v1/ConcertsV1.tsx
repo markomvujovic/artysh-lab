@@ -44,7 +44,7 @@ export function ConcertsV1() {
   }, [city]);
 
   return (
-    <section id="termini" className="scroll-mt-24 pt-12 sm:pt-16 lg:pt-20">
+    <section id="termini" className="scroll-mt-24 pt-block">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div data-reveal>
@@ -104,17 +104,22 @@ export function ConcertsV1() {
                       <div className="min-w-0">
                         <p className="text-[1.25rem] font-bold sm:text-[1.375rem]">
                           Baby Artysh koncert{" "}
-                          <span className="font-normal text-ink/60">(0-3 godine)</span>
+                          <span className="font-normal text-ink/60">
+                            (0-3 godine)
+                          </span>
                         </p>
                         <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-base">
                           <li className="flex items-center gap-1.5">
-                            <ClockIcon className="size-4 shrink-0 -translate-y-px" /> {c.time}
+                            <ClockIcon className="size-4 shrink-0 -translate-y-px" />{" "}
+                            {c.time}
                           </li>
                           <li className="flex items-center gap-1.5">
-                            <PinIcon className="size-4 shrink-0 -translate-y-px" /> {c.city}, {c.venue}
+                            <PinIcon className="size-4 shrink-0 -translate-y-px" />{" "}
+                            {c.city}, {c.venue}
                           </li>
                           <li className="flex items-center gap-1.5">
-                            <MusicIcon className="size-4 shrink-0 -translate-y-px" /> {c.duo}
+                            <MusicIcon className="size-4 shrink-0 -translate-y-px" />{" "}
+                            {c.duo}
                           </li>
                         </ul>
                       </div>

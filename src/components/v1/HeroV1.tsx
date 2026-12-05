@@ -3,7 +3,11 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
-import { heroDefault, type HeroAlign, type HeroPhoto } from "@/content/hero-photos";
+import {
+  heroChosen,
+  type HeroAlign,
+  type HeroPhoto,
+} from "@/content/hero-photos";
 import { v1Concerts, v1Hero } from "@/content/v1";
 
 import { useReservation } from "./reservation-context";
@@ -34,7 +38,11 @@ const cutout = (outer: MaskLayer, inner: MaskLayer): CSSProperties => {
   };
 };
 
-const fullLayer: MaskLayer = { image: FULL, size: "100% 100%", position: "0 0" };
+const fullLayer: MaskLayer = {
+  image: FULL,
+  size: "100% 100%",
+  position: "0 0",
+};
 const holeLayer: MaskLayer = {
   image: url("hero-shape.svg"),
   size: "var(--s) var(--s)",
@@ -53,7 +61,14 @@ const ringLayer: MaskLayer = {
  */
 const LAYOUT: Record<
   HeroAlign,
-  { hole: string; overlay: string; swoosh: string; content: string; block: string; ticket: string }
+  {
+    hole: string;
+    overlay: string;
+    swoosh: string;
+    content: string;
+    block: string;
+    ticket: string;
+  }
 > = {
   right: {
     hole: "lg:[--s:min(52cqw,84svh,800px)] lg:[--x:calc(100cqw-var(--s)+4cqw)] lg:[--y:55%] lg:[--yb:55%]",
@@ -79,7 +94,8 @@ const LAYOUT: Record<
       "bg-[linear-gradient(100deg,rgb(255_247_232/0.95)_0%,rgb(255_247_232/0.9)_45%,rgb(253_225_156/0.88)_100%)] lg:bg-[linear-gradient(180deg,rgb(255_247_232/0.95)_0%,rgb(255_247_232/0.9)_45%,rgb(253_225_156/0.88)_100%)]",
     swoosh: "",
     content: "lg:items-start lg:justify-center lg:pt-[124px] lg:text-center",
-    block: "lg:max-w-[720px] lg:[&_h1]:text-[clamp(2.5rem,4.4vw,4rem)] lg:[&_p]:mx-auto",
+    block:
+      "lg:max-w-[720px] lg:[&_h1]:text-[clamp(2.5rem,4.4vw,4rem)] lg:[&_p]:mx-auto",
     ticket: "lg:bottom-[9%] lg:left-[calc(var(--x)+var(--s)*0.82)]",
   },
 };
@@ -90,7 +106,7 @@ const LAYOUT: Record<
  * Isečak prati najzanimljiviji deo fotografije (desno, levo ili u sredini).
  * Statičan naslov, kratak tekst, glavni CTA i „karta“ za sledeći koncert.
  */
-export function HeroV1({ photo = heroDefault }: { photo?: HeroPhoto }) {
+export function HeroV1({ photo = heroChosen }: { photo?: HeroPhoto }) {
   const { reserve, concertId } = useReservation();
   const next = v1Concerts[0];
   const date = parseDate(next.date);
@@ -124,10 +140,16 @@ export function HeroV1({ photo = heroDefault }: { photo?: HeroPhoto }) {
         </div>
 
         {/* 2. Preklop sa izrezanim oblikom */}
-        <div className={`absolute inset-0 ${layout.overlay}`} style={cutout(fullLayer, ringLayer)} />
+        <div
+          className={`absolute inset-0 ${layout.overlay}`}
+          style={cutout(fullLayer, ringLayer)}
+        />
 
         {/* 3. Žuti rub oko isečka */}
-        <div className="absolute inset-0 bg-yellow/75" style={cutout(ringLayer, holeLayer)} />
+        <div
+          className="absolute inset-0 bg-yellow/75"
+          style={cutout(ringLayer, holeLayer)}
+        />
 
         {/* 4. Svetao talas iza naslova */}
         {layout.swoosh && (
@@ -157,7 +179,10 @@ export function HeroV1({ photo = heroDefault }: { photo?: HeroPhoto }) {
             <span className="block text-pink">{v1Hero.titleAccent}</span>
           </h1>
 
-          <p data-reveal className="mt-5 max-w-[500px] text-[1.125rem] leading-[1.6] text-ink/80 lg:mt-6">
+          <p
+            data-reveal
+            className="mt-5 max-w-[500px] text-[1.125rem] leading-[1.6] text-ink/80 lg:mt-6"
+          >
             {v1Hero.intro}
           </p>
 
@@ -178,7 +203,9 @@ export function HeroV1({ photo = heroDefault }: { photo?: HeroPhoto }) {
       </div>
 
       {/* Sledeći koncert: „karta“ zakačena za ivicu isečka, unapred bira taj termin u formi */}
-      <div className={`absolute bottom-5 left-4 z-10 sm:bottom-8 sm:left-6 ${layout.ticket}`}>
+      <div
+        className={`absolute bottom-5 left-4 z-10 sm:bottom-8 sm:left-6 ${layout.ticket}`}
+      >
         <button
           type="button"
           data-reveal
@@ -189,7 +216,9 @@ export function HeroV1({ photo = heroDefault }: { photo?: HeroPhoto }) {
           <span className="flex overflow-hidden rounded-[20px] bg-paper shadow-[0_18px_40px_-16px_rgb(0_0_0/0.45)]">
             <span className="grid w-[74px] shrink-0 place-content-center bg-yellow text-center leading-none">
               <span className="text-[1.75rem] font-bold">{date.day}</span>
-              <span className="mt-1 text-[0.75rem] font-bold uppercase">{date.monthShort}</span>
+              <span className="mt-1 text-[0.75rem] font-bold uppercase">
+                {date.monthShort}
+              </span>
             </span>
             <span className="border-l-2 border-dashed border-ink/15 py-3 pr-5 pl-4">
               <span className="block text-[0.75rem] font-bold tracking-wide text-ink/55 uppercase">

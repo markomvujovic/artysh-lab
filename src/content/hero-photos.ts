@@ -70,3 +70,9 @@ export const heroPhotos: HeroPhoto[] = [
     mob: { top: "41%", x: "40%" },
   },
 ];
+
+/**
+ * Izabrana fotografija (E). Ostale varijante su sačuvane gore - za ponovno poređenje vratiti
+ * rutu /verzija-1/hero/[id] i HeroSwitcher iz commita 0febd70.
+ */
+export const heroChosen: HeroPhoto = heroPhotos.find((p) => p.id === "e")!;

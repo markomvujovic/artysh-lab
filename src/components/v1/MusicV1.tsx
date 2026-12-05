@@ -1,103 +1,108 @@
-import type { SVGProps } from "react";
+"use client";
 
-import { SparkleDoodle } from "@/components/ui/doodles";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { useRef } from "react";
+
 import { v1Music } from "@/content/v1";
 
-type IconName = (typeof v1Music.points)[number]["icon"];
+import { icons, MusicIntro, tones } from "./music-shared";
 
-const stroke = {
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 2.2,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-};
-
-/** Ikonice oblasti razvoja (linijske, 32px mreža). */
-const icons: Record<IconName, (p: SVGProps<SVGSVGElement>) => React.ReactElement> = {
-  ear: (p) => (
-    <svg viewBox="0 0 32 32" aria-hidden {...p}>
-      <path {...stroke} d="M9 13a7 7 0 1 1 14 0c0 4-3 5-4 8s-2 6-5.5 6A3.5 3.5 0 0 1 10 23.5" />
-      <path {...stroke} d="M13 13a3 3 0 1 1 6 0c0 1.6-1.2 2.4-2 3" />
-      <path {...stroke} d="M26 9c1.3 1.6 2 3.6 2 5.6M4 9C2.7 10.6 2 12.6 2 14.6" />
-    </svg>
-  ),
-  move: (p) => (
-    <svg viewBox="0 0 32 32" aria-hidden {...p}>
-      <circle {...stroke} cx="16" cy="6" r="3" />
-      <path {...stroke} d="M7 13c3 1 6 1.5 9 1.5s6-.5 9-1.5M16 14.5V20l-4.5 8M16 20l4.5 8" />
-    </svg>
-  ),
-  spark: (p) => (
-    <svg viewBox="0 0 32 32" aria-hidden {...p}>
-      <circle {...stroke} cx="16" cy="16" r="12" />
-      <path {...stroke} d="M11 19.5c1.3 1.6 3 2.5 5 2.5s3.7-.9 5-2.5" />
-      <path {...stroke} d="M12 12.5v1M20 12.5v1" />
-    </svg>
-  ),
-  heart: (p) => (
-    <svg viewBox="0 0 32 32" aria-hidden {...p}>
-      <path {...stroke} d="M16 27S4 19.8 4 11.6A6.1 6.1 0 0 1 16 9a6.1 6.1 0 0 1 12 2.6C28 19.8 16 27 16 27Z" />
-    </svg>
-  ),
-};
-
-const tones = {
-  yellow: { card: "bg-yellow-light", badge: "bg-yellow" },
-  pink: { card: "bg-pink-soft", badge: "bg-pink text-paper" },
-};
+/* Rotacija svake kartice u špilu: sve stoje na istom mestu, pa se prethodne vide po ivicama. */
+const ROTATE = [-2, 3, -2.5, 4];
 
 /**
- * Zašto muzika od prvog dana: naslov i uvod levo (na desktopu zakačeni dok se skroluje),
- * četiri oblasti razvoja u karticama desno. NACRT teksta - vidi `v1Music`.
+ * Zašto muzika od prvog dana: levo je tekst, desno špil kartica.
+ * Na desktopu se zakači omotač visine ekrana u kome je sekcija centrirana po visini - sekcija stane na sredini
+ * ekrana na svakoj visini monitora, a iznad i ispod je prazna pozadina, pa ništa ne klizi. Dok se skroluje, svaka sledeća kartica uleće sdesna i legne na isto mesto preko prethodne,
+ * malo drugačije zarotirana, pa se ispod vide ivice prethodnih.
+ * Na mobilnom i uz reduced-motion kartice su jedna ispod druge. NACRT teksta - vidi `v1Music`.
  */
-export function MusicV1() {
-  return (
-    <section id="zasto-muzika" aria-labelledby="music-title" className="scroll-mt-24 pt-section">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2
-            id="music-title"
-            data-reveal
-            className="text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.08] font-bold tracking-[-0.02em]"
-          >
-            {v1Music.title}
-            <span className="block text-pink">{v1Music.titleAccent}</span>
-          </h2>
-          <p data-reveal className="mt-5 max-w-[460px] text-[1.125rem] leading-[1.6] text-ink/80 lg:mt-6">
-            {v1Music.intro}
-          </p>
-        </div>
+export function MusicStack() {
+  const wrap = useRef<HTMLDivElement>(null);
 
-        <div>
-          <ul data-reveal-group className="grid gap-4 sm:grid-cols-2">
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(
+        "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
+          gsap.set(cards[0], { rotate: ROTATE[0] });
+
+          // Svaka kartica dobija ~70% visine ekrana skrola, dovoljno da se pročita prethodna.
+          const tl = gsap.timeline({
+            defaults: { ease: "power2.out" },
+            scrollTrigger: {
+              trigger: wrap.current,
+              start: "top top",
+              end: () => `+=${window.innerHeight * 0.7 * (cards.length - 1)}`,
+              pin: true,
+              scrub: 0.6,
+              invalidateOnRefresh: true,
+            },
+          });
+          cards.slice(1).forEach((card, j) => {
+            const i = j + 1;
+            tl.fromTo(
+              card,
+              { x: () => window.innerWidth * 0.7, rotate: ROTATE[i] + 10 },
+              { x: 0, rotate: ROTATE[i], duration: 1 },
+            );
+          });
+        },
+      );
+    },
+    { scope: wrap },
+  );
+
+  return (
+    <div
+      ref={wrap}
+      className="lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:flex-col lg:motion-safe:justify-center"
+    >
+      <section
+        id="zasto-muzika"
+        aria-labelledby="music-title"
+        className="relative mx-2 mt-block scroll-mt-24 overflow-hidden rounded-[40px] bg-cream lg:motion-safe:mt-0 py-16 sm:mx-3 lg:rounded-[64px] lg:py-24"
+      >
+        <div className="mx-auto grid w-full max-w-[1240px] gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-24">
+          <MusicIntro />
+
+          {/* Špil kartica */}
+          <div className="grid gap-4 lg:w-[460px] lg:motion-safe:relative lg:motion-safe:block lg:motion-safe:h-[280px]">
             {v1Music.points.map((p, i) => {
               const Icon = icons[p.icon];
               const tone = tones[p.tone];
               return (
-                <li
+                <article
                   key={p.title}
-                  className={`relative flex flex-col rounded-[32px] p-6 sm:p-7 ${tone.card} ${i % 2 ? "sm:translate-y-10" : ""}`}
+                  data-card
+                  className={`flex flex-col rounded-[28px] p-7 lg:motion-safe:absolute lg:motion-safe:inset-0 lg:motion-safe:shadow-[0_24px_60px_-12px_rgb(0_0_0/0.18)] ${tone.card}`}
+                  style={{ zIndex: i + 1 }}
                 >
-                  <span className={`grid size-14 place-content-center rounded-[18px] ${tone.badge}`}>
-                    <Icon className="size-8" />
-                  </span>
-                  <h3 className="mt-6 text-[1.375rem] leading-tight font-bold">{p.title}</h3>
-                  <p className="mt-2 text-base leading-[1.6] text-ink/80">{p.text}</p>
-                </li>
+                  <div className="flex items-start justify-between">
+                    <span
+                      className={`grid size-14 place-content-center rounded-[18px] ${tone.badge}`}
+                    >
+                      <Icon className="size-8" />
+                    </span>
+                    <span className="text-base font-bold opacity-40">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <div className="mt-6 lg:mt-auto">
+                    <h3 className="text-[1.5rem] leading-tight font-bold">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 text-base leading-[1.6]">{p.text}</p>
+                  </div>
+                </article>
               );
             })}
-          </ul>
-
-          <p
-            data-reveal
-            className="mt-6 flex items-start gap-3 rounded-[24px] border-2 border-dashed border-ink/10 p-5 text-base leading-[1.6] sm:mt-16"
-          >
-            <SparkleDoodle className="mt-1 size-5 shrink-0 text-yellow" />
-            {v1Music.note}
-          </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

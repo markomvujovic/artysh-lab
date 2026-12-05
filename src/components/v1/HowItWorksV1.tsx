@@ -19,7 +19,7 @@ const tones = {
  * „Kako izgleda koncert“: na desktopu se sekcija zakači, a kartice klize horizontalno dok se skroluje
  * (GSAP ScrollTrigger pin + scrub), uz traku napretka. Na mobilnom i uz reduced-motion kartice su jedna ispod druge.
  */
-export function HowItWorksV1() {
+export function HowItWorksV1({ flushTop = false }: { flushTop?: boolean }) {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -74,7 +74,7 @@ export function HowItWorksV1() {
       ref={section}
       id="kako-izgleda"
       aria-labelledby="kako-izgleda-naslov"
-      className="relative mx-2 mt-section scroll-mt-24 overflow-hidden rounded-[40px] bg-pink py-16 text-ink sm:mx-3 lg:flex lg:h-svh lg:items-center lg:rounded-[64px] lg:py-0"
+      className={`relative mx-2 mt-block scroll-mt-24 overflow-hidden rounded-[40px] bg-pink py-16 text-ink sm:mx-3 lg:flex lg:h-svh lg:items-center lg:rounded-[64px] lg:py-0 ${flushTop ? "lg:motion-safe:mt-0" : ""}`}
     >
       <div
         ref={track}

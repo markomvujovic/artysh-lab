@@ -6,7 +6,7 @@ import { MailIcon, PlaceholderTag } from "./ui";
 
 export function FaqV1() {
   return (
-    <section id="pitanja" className="scroll-mt-24 pt-section">
+    <section id="pitanja" className="scroll-mt-24 pt-block">
       <div className="mx-auto grid max-w-[1240px] gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
           <h2 className="text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.08] font-bold tracking-[-0.02em]">
@@ -33,7 +33,7 @@ export function FaqV1() {
 
 export function NewsletterV1() {
   return (
-    <section id="newsletter" className="scroll-mt-24 px-2 pt-section sm:px-3">
+    <section id="newsletter" className="scroll-mt-24 px-2 pt-block sm:px-3">
       <div
         data-reveal
         className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[40px] bg-yellow px-6 py-14 sm:px-12 lg:rounded-[56px] lg:py-20"

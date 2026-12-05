@@ -10,7 +10,7 @@ export function MoreV1() {
   const [kid, kindergarten] = v1MorePrograms;
 
   return (
-    <section id="saradnje" className="scroll-mt-24 pt-section">
+    <section id="saradnje" className="scroll-mt-24 pt-block">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <h2
           data-reveal

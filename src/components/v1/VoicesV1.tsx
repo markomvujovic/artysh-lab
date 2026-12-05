@@ -22,7 +22,7 @@ export function VoicesV1() {
   const [a, b, c] = v1Voices;
 
   return (
-    <section className="pt-section">
+    <section className="pt-block">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div
           data-reveal

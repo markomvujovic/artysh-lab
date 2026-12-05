@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 
 import { v1Nav } from "@/content/v1";
 
-
 /** Lepljiva navigacija u obliku „pilule“; posle prvog skrola dobija belu pozadinu i senku. */
 export function HeaderV1() {
   const [scrolled, setScrolled] = useState(false);

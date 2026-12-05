@@ -42,7 +42,7 @@ export function ReservationV1() {
   return (
     <section
       id="rezervacija"
-      className="mx-2 mt-section scroll-mt-24 rounded-[40px] bg-cream py-section sm:mx-3 lg:rounded-[64px]"
+      className="mx-2 mt-block scroll-mt-24 rounded-[40px] bg-cream py-block sm:mx-3 lg:rounded-[64px]"
     >
       <ReservationContent />
     </section>
